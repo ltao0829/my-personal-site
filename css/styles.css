@@ -1,4 +1,29 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap');
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("../fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("../fonts/plus-jakarta-sans-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 :root {
   --bg: #FAF9F6;
@@ -1542,6 +1567,154 @@ code, pre, .mono {
 }
 
 .footer-links a:hover {
+  color: var(--accent);
+}
+
+/* ==========================================================================
+   Twikoo Guestbook Overrides & Setup Card
+   ========================================================================== */
+
+.guestbook-setup {
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+}
+
+.guestbook-setup-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--badge-physics-text);
+  background: var(--badge-physics-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.guestbook-setup-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.guestbook-setup-title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 8px;
+}
+
+.guestbook-setup-desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0 0 12px;
+  line-height: 1.65;
+}
+
+.guestbook-setup-steps {
+  margin: 0 0 16px;
+  padding-left: 1.3em;
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.guestbook-setup-steps code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.guestbook-setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.twikoo {
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  line-height: 1.65;
+}
+
+.twikoo .tk-comments-title,
+.twikoo .tk-nick,
+.twikoo .tk-content {
+  color: var(--text);
+}
+
+.twikoo .tk-time,
+.twikoo .tk-extras,
+.twikoo .tk-footer,
+.twikoo .tk-action-count {
+  color: var(--text-tertiary);
+}
+
+.twikoo .tk-input .el-textarea__inner,
+.twikoo .tk-meta-input .el-input__inner,
+.twikoo .tk-meta-input .el-input-group__prepend,
+.twikoo textarea,
+.twikoo input[type="text"],
+.twikoo input[type="email"],
+.twikoo input[type="url"] {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.twikoo .tk-input .el-textarea__inner:focus,
+.twikoo .tk-meta-input .el-input__inner:focus,
+.twikoo textarea:focus,
+.twikoo input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+  outline: none;
+}
+
+.twikoo .tk-submit .tk-send,
+.twikoo .el-button--primary {
+  background-color: var(--text);
+  border-color: var(--text);
+  color: var(--bg);
+  border-radius: 999px;
+  font-weight: 500;
+}
+
+.twikoo .tk-submit .tk-send:hover,
+.twikoo .el-button--primary:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+.twikoo .tk-comment {
+  border-top: 1px solid var(--border);
+  padding-top: 16px;
+}
+
+.twikoo .tk-content a {
+  color: var(--accent);
+}
+
+.twikoo .tk-action-icon {
+  color: var(--text-tertiary);
+}
+
+.twikoo .tk-action-icon:hover {
   color: var(--accent);
 }
 

@@ -2,90 +2,136 @@
   "use strict";
 
   // ==========================================
-  // Cusdis 评论系统配置
+  // Twikoo 评论系统配置（免登录，支持中国大陆直连）
+  // 部署步骤见仓库根目录 DEPLOY_CN.md
   // ==========================================
-  const CUSDIS_CONFIG = {
-    // 请在此处填入你在 Cusdis 官网 (https://cusdis.com) 注册获取的 appId
-    appId: "e37ed811-a7c7-40ba-a327-12f1a1024aa1", 
-    host: "https://cusdis.com"
+  const TWIKOO_CONFIG = {
+    // 填入部署后的 Twikoo 服务端地址（例如 "https://twikoo.yourdomain.com"）
+    // 或腾讯云 CloudBase 环境 ID（例如 "my-env-xxxxx"）
+    envId: "",
+    // 仅使用传统腾讯云 CloudBase 且地域不是 ap-shanghai 时填写
+    region: "",
+    lang: "zh-CN"
   };
 
-  function initComments() {
-    const container = document.getElementById("comments-container");
-    if (!container) {
-      return; // 如果当前页面没有评论容器，则不执行
-    }
+  const LOCAL_TWIKOO_SRC = "js/vendor/twikoo.all.min.js";
+  const FALLBACK_TWIKOO_SRC =
+    "https://registry.npmmirror.com/twikoo/2.0.22/files/dist/twikoo.all.min.js";
 
-    // 检查是否配置了 appId
-    if (!CUSDIS_CONFIG.appId || CUSDIS_CONFIG.appId === "YOUR_CUSDIS_APP_ID") {
-      const hint = document.createElement("div");
-      hint.style.padding = "20px";
-      hint.style.border = "1px dashed var(--border)";
-      hint.style.borderRadius = "var(--radius)";
-      hint.style.background = "var(--surface)";
-      hint.style.textAlign = "center";
-      hint.style.color = "var(--muted)";
-      hint.style.fontSize = "0.95rem";
-      hint.innerHTML = `
-        <p style="margin: 0 0 8px 0; font-weight: 600; color: var(--text);">💬 留言板配置提示</p>
-        <p style="margin: 0 0 12px 0; font-size: 0.85rem; line-height: 1.5;">
-          留言系统已准备就绪！请在本地项目文件 <code>js/comments.js</code> 中配置你的 <code>appId</code>。
-        </p>
-        <a href="https://cusdis.com" target="_blank" rel="noopener noreferrer" style="color: var(--accent); text-decoration: underline;">
-          去 Cusdis 官网获取 appId →
-        </a>
-      `;
-      container.appendChild(hint);
+  function isConfigured(envId) {
+    if (!envId) return false;
+    const trimmed = String(envId).trim();
+    return trimmed.length > 0 && trimmed !== "YOUR_TWIKOO_ENV_ID";
+  }
+
+  function renderSetupNotice(container) {
+    container.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "guestbook-setup";
+    box.innerHTML =
+      '<div class="guestbook-setup-status">' +
+      '<span class="guestbook-setup-dot" aria-hidden="true"></span>' +
+      "Twikoo 前端已就绪 · 待配置后端 envId" +
+      "</div>" +
+      '<h3 class="guestbook-setup-title">原 Cusdis 服务已失效（HTTP 521），已切换至 Twikoo</h3>' +
+      '<p class="guestbook-setup-desc">' +
+      "本地前端脚本与主题样式已就绪（零海外 CDN 依赖）。完成以下两步即可正式开启免登录留言：" +
+      "</p>" +
+      '<ol class="guestbook-setup-steps">' +
+      "<li>在腾讯云 <strong>EdgeOne Makers</strong> 或 <strong>CloudBase</strong> 部署 Twikoo 后端服务（详见仓库内 <code>DEPLOY_CN.md</code>）。</li>" +
+      "<li>将获取到的服务端域名或环境 ID 填入 <code>js/comments.js</code> 的 <code>TWIKOO_CONFIG.envId</code>。</li>" +
+      "</ol>" +
+      '<div class="guestbook-setup-actions">' +
+      '<a class="btn btn-primary" href="mailto:ltao0829@gmail.com" style="min-height: 36px; padding: 0 16px; font-size: 0.85rem;">发邮件打招呼 →</a>' +
+      '<a class="btn btn-secondary" href="https://github.com/ltao0829/my-personal-site/issues" target="_blank" rel="noopener noreferrer" style="min-height: 36px; padding: 0 16px; font-size: 0.85rem;">GitHub Issues 交流 ↗</a>' +
+      "</div>";
+    container.appendChild(box);
+  }
+
+  function renderErrorNotice(container, message) {
+    container.innerHTML = "";
+    const box = document.createElement("div");
+    box.className = "guestbook-setup";
+    box.innerHTML =
+      '<h3 class="guestbook-setup-title">留言板暂时未能连接</h3>' +
+      '<p class="guestbook-setup-desc">' +
+      message +
+      "</p>" +
+      '<div class="guestbook-setup-actions">' +
+      '<a class="btn btn-secondary" href="mailto:ltao0829@gmail.com" style="min-height: 36px; padding: 0 16px; font-size: 0.85rem;">通过邮件联系我 →</a>' +
+      "</div>";
+    container.appendChild(box);
+  }
+
+  function loadScript(src, onSuccess, onError) {
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = src;
+    script.onload = onSuccess;
+    script.onerror = function () {
+      script.remove();
+      onError();
+    };
+    document.body.appendChild(script);
+  }
+
+  function mountTwikoo(container) {
+    if (!window.twikoo || typeof window.twikoo.init !== "function") {
+      renderErrorNotice(container, "Twikoo 脚本已加载但未找到初始化接口，请稍后刷新重试。");
       return;
     }
 
-    // 1. 动态创建 Cusdis 渲染所需的 div 容器
-    const threadDiv = document.createElement("div");
-    threadDiv.id = "cusdis_thread";
-    
-    // 设置 Cusdis 数据属性
-    threadDiv.setAttribute("data-host", CUSDIS_CONFIG.host);
-    threadDiv.setAttribute("data-app-id", CUSDIS_CONFIG.appId);
-    
-    // 自动派生当前页面的唯一 ID、链接与标题（优先使用容器上已配好的自定义属性）
     const pageId = container.getAttribute("data-page-id") || window.location.pathname;
-    const pageUrl = container.getAttribute("data-page-url") || window.location.href;
-    const pageTitle = container.getAttribute("data-page-title") || document.title;
-    
-    threadDiv.setAttribute("data-page-id", pageId);
-    threadDiv.setAttribute("data-page-url", pageUrl);
-    threadDiv.setAttribute("data-page-title", pageTitle);
+    const options = {
+      envId: TWIKOO_CONFIG.envId.trim(),
+      el: "#tcomment",
+      path: pageId,
+      lang: TWIKOO_CONFIG.lang || "zh-CN"
+    };
 
-    // 获取并设置当前生效的主题
-    const currentTheme = document.documentElement.getAttribute("data-theme") || "light";
-    threadDiv.setAttribute("data-theme", currentTheme);
+    if (TWIKOO_CONFIG.region && String(TWIKOO_CONFIG.region).trim()) {
+      options.region = String(TWIKOO_CONFIG.region).trim();
+    }
 
-    // 将 Cusdis 线程 div 加入到父容器中
-    container.appendChild(threadDiv);
-
-    // 2. 动态创建并插入 Cusdis 脚本
-    const script = document.createElement("script");
-    script.async = true;
-    script.defer = true;
-    script.src = CUSDIS_CONFIG.host + "/js/cusdis.es.js";
-
-    document.body.appendChild(script);
-
-    // 3. 监听全局主题改变事件，联动更新 Cusdis 主题
-    document.addEventListener("theme-changed", function (e) {
-      const nextTheme = e.detail.theme;
-      if (window.CUSDIS && typeof window.CUSDIS.setTheme === "function") {
-        window.CUSDIS.setTheme(nextTheme);
-      } else {
-        const el = document.getElementById("cusdis_thread");
-        if (el) {
-          el.setAttribute("data-theme", nextTheme);
-        }
-      }
+    Promise.resolve(window.twikoo.init(options)).catch(function (err) {
+      console.error("Twikoo init failed:", err);
+      renderErrorNotice(container, "留言板后端响应异常，请检查 Twikoo 服务地址或网络状态。");
     });
   }
 
-  // 确保在 DOM 解析完成后加载评论区
+  function initComments() {
+    const container = document.getElementById("comments-container");
+    if (!container) return;
+
+    if (!isConfigured(TWIKOO_CONFIG.envId)) {
+      renderSetupNotice(container);
+      return;
+    }
+
+    container.innerHTML = "";
+    const mountEl = document.createElement("div");
+    mountEl.id = "tcomment";
+    container.appendChild(mountEl);
+
+    loadScript(
+      LOCAL_TWIKOO_SRC,
+      function () {
+        mountTwikoo(container);
+      },
+      function () {
+        loadScript(
+          FALLBACK_TWIKOO_SRC,
+          function () {
+            mountTwikoo(container);
+          },
+          function () {
+            renderErrorNotice(container, "无法加载 Twikoo 前端脚本，请稍后刷新页面重试。");
+          }
+        );
+      }
+    );
+  }
+
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", initComments);
   } else {

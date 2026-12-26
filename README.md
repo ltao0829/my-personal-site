@@ -6,7 +6,7 @@
 A lightweight, privacy-friendly static personal homepage built with native **HTML5 / CSS3 / Vanilla JS** — no frameworks, no bundler, zero cookies. Designed in an **Editorial Minimalist + Bento** layout showcasing open-source tools, interactive physics courseware, and selected essays.
 
 - **Live site (GitHub Pages)**: https://ltao0829.github.io/my-personal-site/
-- **Alternate mirror (Vercel)**: https://my-personal-site-one-kappa.vercel.app
+- **Mainland China direct-access & Twikoo guide**: [DEPLOY_CN.md](DEPLOY_CN.md)
 
 ---
 
@@ -14,12 +14,13 @@ A lightweight, privacy-friendly static personal homepage built with native **HTM
 
 - **Editorial Minimalist + Bento layout**: Asymmetric hero with a profile identity card, Bento grid for featured GitHub projects (`dsh-task-notify`, `ClawPal-Custom`, `matford`, `dsh-launcher`), and a clean writing & courseware archive.
 - **Light & dark themes**: Respects `prefers-color-scheme` and user preference with a FOUC-free inline `<head>` initializer.
+- **Mainland China friendly frontend**:
+  - Self-hosted WOFF2 fonts (`fonts/inter-latin.woff2`, `fonts/plus-jakarta-sans-latin.woff2`, `fonts/jetbrains-mono-latin.woff2`) — no Google Fonts dependency.
+  - China-first multi-CDN MathJax loader (`js/mathjax-loader.js`: BootCDN → Staticfile → npmmirror → jsDelivr fallback).
 - **Writing archive & filtering**: Category filter pills (`全部`, `交互课件`, `物理笔记`, `随笔`) and live search backed by `data/blogs.json`.
 - **Interactive physics decks preserved**: Standalone MathJax slide decks for Special Relativity (`posts/008.html`) and Gravitational Redshift (`posts/009.html`), plus Space Plasma Physics analysis notes (`posts/010.html`).
-- **Privacy-friendly integrations**:
-  - **Cusdis** homepage guestbook with automatic light/dark theme sync (`js/comments.js`).
-  - **Umami Cloud** cookie-free analytics (`js/main.js`, disabled on localhost).
-  - **RSS 2.0** feed (`feed.xml`).
+- **Twikoo guestbook** (`js/comments.js`): Self-hosted `twikoo@2.0.22` bundle (`js/vendor/twikoo.all.min.js`), replacing the defunct Cusdis service (`HTTP 521`). Supports anonymous comments & Mainland China direct access once `TWIKOO_CONFIG.envId` is configured.
+- **RSS 2.0 & Cookie-free analytics**: Valid `feed.xml` and Umami Cloud analytics (disabled on localhost).
 - **Manual publishing only**: The previous daily AI auto-blogging GitHub Actions workflow and generator script have been permanently removed.
 
 ---
@@ -28,10 +29,14 @@ A lightweight, privacy-friendly static personal homepage built with native **HTM
 
 ```text
 ├── css/
-│   └── styles.css       # Design tokens, Editorial + Bento layout, light/dark themes
+│   └── styles.css       # Design tokens, local @font-face, Editorial + Bento & Twikoo styles
+├── fonts/               # Self-hosted Latin WOFF2 fonts (Inter, Plus Jakarta Sans, JetBrains Mono)
 ├── js/
 │   ├── main.js          # Theme toggle, archive filtering/search, copy buttons, reading progress, Umami
-│   └── comments.js      # Cusdis guestbook mounting & theme sync
+│   ├── comments.js      # Twikoo guestbook mounting & setup guide fallback
+│   ├── mathjax-loader.js# China-first multi-CDN MathJax loader
+│   └── vendor/
+│       └── twikoo.all.min.js  # Self-hosted Twikoo 2.0.22 frontend (includes zh-CN)
 ├── data/
 │   └── blogs.json       # Curated metadata for articles & interactive courseware
 ├── posts/
@@ -46,6 +51,7 @@ A lightweight, privacy-friendly static personal homepage built with native **HTM
 ├── about.html           # About, toolkit & colophon
 ├── contact.html         # Email, GitHub, npm & RSS links (with one-click copy)
 ├── feed.xml             # RSS 2.0 feed
+├── DEPLOY_CN.md         # Mainland China direct-access (EdgeOne Pages) & Twikoo backend guide
 └── start.bat            # One-click local HTTP server for Windows
 ```
 
@@ -65,4 +71,4 @@ No build step required. Start a local static server from the repository root:
 1. Copy `posts/template.html` to `posts/XXX.html` and fill in the title, metadata, and article body.
 2. Add a corresponding entry at the top of `data/blogs.json`.
 3. Add a matching `<item>` to `feed.xml` and update `<lastBuildDate>`.
-4. Commit and push to `main` — GitHub Pages (and linked Vercel) updates automatically.
+4. Commit and push to `main` — GitHub Pages (and linked EdgeOne Pages) updates automatically.
