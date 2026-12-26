@@ -4,71 +4,135 @@
   <meta charset="UTF-8" />
   <script>
     (function () {
-      var t = localStorage.getItem("theme") || "light";
+      var saved = localStorage.getItem("theme");
+      var t = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>关于我 - Mazi</title>
-  <meta name="description" content="关于Mazi的个人介绍、经历、兴趣和价值观。" />
+  <title>关于 · Mazi</title>
+  <meta name="description" content="关于 Mazi（ltao0829）— 开源工具、物理科普与静态网站构建理念。" />
+  <link rel="alternate" type="application/rss+xml" title="Mazi RSS" href="feed.xml" />
+  <link rel="icon" type="image/png" href="images/avatar.png" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="index.html">Mazi</a>
+      <a class="site-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mazi</span>
+      </a>
 
-      <nav class="site-nav" aria-label="主导航">
-        <a href="index.html">首页</a>
-        <a href="about.html" aria-current="page">关于我</a>
-        <a href="blog.html">博客</a>
-        <a href="contact.html">联系</a>
-      </nav>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="index.html">首页</a>
+          <a href="index.html#projects">项目</a>
+          <a href="blog.html">写作</a>
+          <a href="about.html" aria-current="page">关于</a>
+          <a href="contact.html">联系</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <section class="page-heading">
-      <div class="avatar-container">
-        <img src="images/avatar.png" alt="Mazi's Avatar" class="avatar">
+  <main>
+    <div class="container">
+      <section class="page-heading">
+        <div class="page-heading-row">
+          <img src="images/avatar.png" alt="Mazi 头像" class="avatar" width="68" height="68" />
+          <div>
+            <p class="section-kicker" style="margin-bottom: 4px;">About</p>
+            <h1 style="margin-bottom: 0;">关于 Mazi</h1>
+          </div>
+        </div>
+        <p class="lead">
+          你好，我是 Mazi（GitHub: @ltao0829），一名关注实用工程与清晰表达的开源开发者与物理/技术内容创作者。
+        </p>
+      </section>
+
+      <div class="bento-grid" style="margin-bottom: 48px;">
+        <article class="bento-card span-7">
+          <div>
+            <p class="section-kicker">Focus</p>
+            <h2 class="section-title" style="margin-bottom: 14px;">我在做什么</h2>
+            <p class="project-desc" style="margin-bottom: 14px;">
+              平时主要围绕三条主线折腾项目与内容：一是构建面向 <strong>AI Coding Agent 工作流</strong> 的轻量插件与启动器（如 DeepSeek Harness 生态下的 <code>dsh-task-notify</code> 和 <code>dsh-launcher</code>）；二是打磨服务于科研与硬件的实用工具（如面向 MATLAB 的离线文档分析器 <code>matford</code>，以及 ESP32-S3 桌面伴侣固件 <code>ClawPal-Custom</code>）。
+            </p>
+            <p class="project-desc">
+              此外，我也喜欢用网页和交互式幻灯片整理物理知识——比起堆砌结论，我更希望把空间等离子体、狭义相对论和引力红移这些概念讲成能亲手“看懂”的图像。
+            </p>
+          </div>
+        </article>
+
+        <article class="bento-card span-5">
+          <div>
+            <p class="section-kicker">Toolkit</p>
+            <h2 class="section-title" style="margin-bottom: 8px;">技术栈与常用工具</h2>
+            <p class="project-desc">根据问题选择合适的语言与平台，尽量保持依赖克制、可维护。</p>
+            <div class="stack-grid">
+              <span class="stack-pill">TypeScript / JS</span>
+              <span class="stack-pill">Python</span>
+              <span class="stack-pill">C / ESP-IDF</span>
+              <span class="stack-pill">MATLAB</span>
+              <span class="stack-pill">HTML5 / CSS3</span>
+              <span class="stack-pill">Node.js</span>
+              <span class="stack-pill">Git / Actions</span>
+              <span class="stack-pill">MathJax</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card span-12">
+          <div>
+            <p class="section-kicker">Colophon</p>
+            <h2 class="section-title" style="margin-bottom: 10px;">关于这个网站</h2>
+            <p class="project-desc" style="margin-bottom: 18px;">
+              我希望个人主页像一本经得起时间检验的册子：加载快、结构清晰、不制造多余的维护负担，也尊重每一位来访者的隐私。
+            </p>
+            <ul class="info-list">
+              <li>
+                <strong>构建架构</strong>
+                <span>原生 HTML5 / CSS3 / Vanilla JS，零框架、零打包器，直接托管于 GitHub Pages。</span>
+              </li>
+              <li>
+                <strong>字体排版</strong>
+                <span>Plus Jakarta Sans + Inter + JetBrains Mono，搭配系统无衬线中文字体回退。</span>
+              </li>
+              <li>
+                <strong>主题体验</strong>
+                <span>明暗双主题并跟随系统偏好，头部内联初始化脚本避免刷新闪烁（FOUC）。</span>
+              </li>
+              <li>
+                <strong>评论与统计</strong>
+                <span>首页留言板使用 Cusdis（主题联动），访问统计使用无 Cookie 的 Umami Cloud。</span>
+              </li>
+              <li>
+                <strong>内容原则</strong>
+                <span>已停用并移除此前的自动发帖脚本，仅保留手动撰写与整理的原创文章及交互课件，支持 RSS 2.0 订阅。</span>
+              </li>
+            </ul>
+          </div>
+        </article>
       </div>
-      <h1>关于我</h1>
-      <p>
-        这里可以写一段更完整的自我介绍，让访问者快速了解你是谁。
-      </p>
-    </section>
-
-    <section class="content">
-      <h2>我是谁</h2>
-      <p>
-        我是Mazi，目前关注某个领域。你可以在这里介绍你的职业、
-        兴趣、正在做的项目，以及你希望通过这个网站表达什么。
-      </p>
-
-      <h2>我关心什么</h2>
-      <p>
-        我关心长期价值、持续学习、清晰表达，以及如何更好地理解自己和世界。
-      </p>
-
-      <h2>我的博客</h2>
-      <p>
-        我的博客主要记录我对工作、生活、学习和创作的思考。
-        每一期通常围绕一个具体话题展开。
-      </p>
-
-      <h2>这个网站</h2>
-      <p>
-        这个网站是一个静态网站，不需要登录，不使用数据库，也不收集访问者信息。
-        我希望它保持简单、轻量、安全和容易维护。
-      </p>
-    </section>
+    </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Mazi. All rights reserved.</p>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>© <span id="year"></span> Mazi</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="mono" style="font-size: 0.78rem;">Pure HTML / CSS / JS</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ltao0829" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+        <a href="mailto:ltao0829@gmail.com">Email</a>
+        <a href="contact.html">联系</a>
+      </div>
     </div>
   </footer>
 

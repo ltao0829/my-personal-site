@@ -4,84 +4,95 @@
   <meta charset="UTF-8" />
   <script>
     (function () {
-      var t = localStorage.getItem("theme") || "light";
+      var saved = localStorage.getItem("theme");
+      var t = saved || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
       document.documentElement.setAttribute("data-theme", t);
     })();
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <title>文章标题 - Mazi</title>
+  <title>文章标题 · Mazi</title>
   <meta name="description" content="这里是文章的简短描述或摘要。" />
+  <link rel="icon" type="image/png" href="../images/avatar.png" />
 
   <link rel="stylesheet" href="../css/styles.css" />
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="site-title" href="../index.html">Mazi</a>
+      <a class="site-brand" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">M</span>
+        <span>Mazi</span>
+      </a>
 
-      <nav class="site-nav" aria-label="主导航">
-        <a href="../index.html">首页</a>
-        <a href="../about.html">关于我</a>
-        <a href="../blog.html" aria-current="page">博客</a>
-        <a href="../contact.html">联系</a>
-      </nav>
+      <div class="header-right">
+        <nav class="site-nav" aria-label="主导航">
+          <a href="../index.html">首页</a>
+          <a href="../index.html#projects">项目</a>
+          <a href="../blog.html" aria-current="page">写作</a>
+          <a href="../about.html">关于</a>
+          <a href="../contact.html">联系</a>
+        </nav>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- 返回链接 -->
-    <div style="margin: 36px 0 0;">
-      <a href="../blog.html" class="blog-link" style="font-weight: 600;">← 返回博客列表</a>
-    </div>
+  <main>
+    <div class="container-prose">
+      <div class="article-back">
+        <a href="../blog.html">← 返回写作列表</a>
+      </div>
 
-    <!-- 文章头部信息 -->
-    <section class="page-heading" style="padding-top: 24px; margin-bottom: 24px;">
-      <p class="eyebrow">发布于 2026-05-20</p>
-      <h1>文章标题</h1>
-      <p>这里是文章的简短描述或摘要。它会显示在博客列表的简介中，帮助读者快速了解本篇内容。</p>
-    </section>
+      <section class="article-heading">
+        <div class="article-meta-bar">
+          <span class="badge badge-essay">随笔</span>
+          <span>YYYY-MM-DD</span>
+          <span>·</span>
+          <span>#XXX</span>
+          <span>·</span>
+          <span>约 X 分钟</span>
+        </div>
+        <h1>文章标题</h1>
+        <p class="article-summary">这里是文章的简短描述或摘要。它会显示在写作列表的简介中，帮助读者快速了解本篇内容。</p>
+      </section>
 
-    <!-- 文章正文内容 -->
-    <article class="content">
-      <p>
-        这是文章的第一段。你可以在这里开始写你的正文内容。静态网页支持各种标准的 HTML 标签。
-      </p>
+      <article class="content">
+        <p>
+          这是文章的第一段。你可以在这里开始写正文内容。静态网页支持标准 HTML 标签、表格、引用与代码块。
+        </p>
 
-      <h2>二级标题：如何开始编写内容</h2>
-      <p>
-        你可以使用 <code>&lt;h2&gt;</code> 标签来分段。段落文字请用 <code>&lt;p&gt;</code> 标签包裹。
-        如果需要加粗，可以使用 <code>&lt;strong&gt;</code> 标签。
-      </p>
+        <h2>二级标题示例</h2>
+        <p>
+          使用 <code>&lt;h2&gt;</code> 来分段，使用 <code>&lt;strong&gt;</code> 强调关键概念。
+        </p>
 
-      <p>
-        这是一个例子：<strong>这是加粗的内容</strong>。你也可以添加超链接，比如指向
-        <a href="../index.html">返回首页</a>。
-      </p>
+        <blockquote>
+          <p>这是一段引用文字，适合放核心观点或摘录。</p>
+        </blockquote>
 
-      <h2>二级标题：添加图片或代码块</h2>
-      <p>
-        如果需要添加图片，可以使用标准的 <code>&lt;img&gt;</code> 标签，并确保图片资源路径正确。
-      </p>
-      
-      <!-- 代码块示例 -->
-      <pre style="background: var(--surface); border: 1px solid var(--border); padding: 16px; border-radius: var(--radius); overflow-x: auto; font-family: monospace; line-height: 1.5; color: var(--text);">
-const message = "Hello, World!";
-console.log(message);</pre>
+        <pre><code>const message = "Hello, Mazi!";
+console.log(message);</code></pre>
+      </article>
 
-      <p>
-        祝你写作愉快！
-      </p>
-    </article>
-
-    <div style="margin: 40px 0; border-top: 1px solid var(--border); padding-top: 24px;">
-      <a href="../blog.html" class="blog-link" style="font-weight: 600;">← 返回博客列表</a>
+      <div class="article-footer-nav">
+        <a class="text-link" href="../blog.html">← 返回写作列表</a>
+      </div>
     </div>
   </main>
 
   <footer class="site-footer">
-    <div class="container">
-      <p>© <span id="year"></span> Mazi. All rights reserved.</p>
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <span>© <span id="year"></span> Mazi</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span class="mono" style="font-size: 0.78rem;">Pure HTML / CSS / JS</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/ltao0829" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="../feed.xml" target="_blank" rel="noopener noreferrer">RSS</a>
+        <a href="mailto:ltao0829@gmail.com">Email</a>
+        <a href="../about.html">关于</a>
+      </div>
     </div>
   </footer>
 
