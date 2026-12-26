@@ -5,7 +5,7 @@
     <link>https://ltao0829.github.io/my-personal-site/</link>
     <description>Mazi 的个人主页与写作空间 — 开源工具、交互物理课件与技术随笔。</description>
     <language>zh-cn</language>
-    <lastBuildDate>Sun, 27 Dec 2026 00:55:00 +0800</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 17:31:59 GMT</lastBuildDate>
     <atom:link href="https://ltao0829.github.io/my-personal-site/feed.xml" rel="self" type="application/rss+xml"/>
 
     <item>
@@ -13,25 +13,25 @@
       <link>https://ltao0829.github.io/my-personal-site/posts/010.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/010.html</guid>
       <category>物理笔记</category>
-      <pubDate>Tue, 16 Jun 2026 12:00:00 +0800</pubDate>
+      <pubDate>Tue, 16 Jun 2026 04:00:00 GMT</pubDate>
       <description>系统整理等离子体物理中的德拜尺度、磁化效应及碰撞判据，对比分析地球磁层与电离层等不同高度下的关键动力学特征。</description>
     </item>
 
     <item>
-      <title>引力红移与蓝移科普（交互课件）</title>
+      <title>引力红移与蓝移科普</title>
       <link>https://ltao0829.github.io/my-personal-site/posts/009.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/009.html</guid>
       <category>交互课件</category>
-      <pubDate>Tue, 16 Jun 2026 11:00:00 +0800</pubDate>
+      <pubDate>Tue, 16 Jun 2026 04:00:00 GMT</pubDate>
       <description>通过交互式幻灯片，用直观且严谨的物理图像展示引力场如何改变光的频率，通俗科普广义相对论的经典预言。</description>
     </item>
 
     <item>
-      <title>狭义相对论核心公式解析（交互课件）</title>
+      <title>狭义相对论核心公式解析</title>
       <link>https://ltao0829.github.io/my-personal-site/posts/008.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/008.html</guid>
       <category>交互课件</category>
-      <pubDate>Tue, 16 Jun 2026 10:00:00 +0800</pubDate>
+      <pubDate>Tue, 16 Jun 2026 04:00:00 GMT</pubDate>
       <description>通过交互式幻灯片，深入剖析狭义相对论的时空观，包括时间膨胀、长度收缩以及质能关系等核心公式。</description>
     </item>
 
@@ -40,7 +40,7 @@
       <link>https://ltao0829.github.io/my-personal-site/posts/003.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/003.html</guid>
       <category>随笔</category>
-      <pubDate>Fri, 01 May 2026 00:00:00 +0800</pubDate>
+      <pubDate>Fri, 01 May 2026 04:00:00 GMT</pubDate>
       <description>这一期聊聊为什么个人网站仍然重要，以及如何用简单、安全、低维护成本的方式把它搭建起来。</description>
     </item>
 
@@ -49,7 +49,7 @@
       <link>https://ltao0829.github.io/my-personal-site/posts/002.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/002.html</guid>
       <category>随笔</category>
-      <pubDate>Wed, 15 Apr 2026 00:00:00 +0800</pubDate>
+      <pubDate>Wed, 15 Apr 2026 04:00:00 GMT</pubDate>
       <description>我们每天接触大量信息，但真正重要的是如何筛选、消化，并最终形成自己的表达。</description>
     </item>
 
@@ -58,7 +58,7 @@
       <link>https://ltao0829.github.io/my-personal-site/posts/001.html</link>
       <guid>https://ltao0829.github.io/my-personal-site/posts/001.html</guid>
       <category>随笔</category>
-      <pubDate>Wed, 01 Apr 2026 00:00:00 +0800</pubDate>
+      <pubDate>Wed, 01 Apr 2026 04:00:00 GMT</pubDate>
       <description>第一期文章，聊聊我为什么想做博客，以及我希望通过文字记录什么。</description>
     </item>
   </channel>

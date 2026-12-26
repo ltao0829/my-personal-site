@@ -5,7 +5,11 @@
     "description": "系统整理等离子体物理中的德拜尺度、磁化效应及碰撞判据，对比分析地球磁层与电离层等不同高度下的关键动力学特征。",
     "date": "2026-06-16",
     "category": "物理笔记",
-    "tags": ["等离子体物理", "磁层", "电离层"],
+    "tags": [
+      "等离子体物理",
+      "磁层",
+      "电离层"
+    ],
     "interactive": false,
     "readingTime": "8 分钟",
     "url": "posts/010.html"
@@ -16,7 +20,11 @@
     "description": "通过交互式幻灯片，用直观且严谨的物理图像展示引力场如何改变光的频率，通俗科普广义相对论的经典预言。",
     "date": "2026-06-16",
     "category": "交互课件",
-    "tags": ["广义相对论", "交互演示", "物理科普"],
+    "tags": [
+      "广义相对论",
+      "交互演示",
+      "物理科普"
+    ],
     "interactive": true,
     "readingTime": "交互课件",
     "url": "posts/009.html"
@@ -27,7 +35,11 @@
     "description": "通过交互式幻灯片，深入剖析狭义相对论的时空观，包括时间膨胀、长度收缩以及质能关系等核心公式。",
     "date": "2026-06-16",
     "category": "交互课件",
-    "tags": ["狭义相对论", "交互演示", "公式推导"],
+    "tags": [
+      "狭义相对论",
+      "交互演示",
+      "公式推导"
+    ],
     "interactive": true,
     "readingTime": "交互课件",
     "url": "posts/008.html"
@@ -38,7 +50,10 @@
     "description": "这一期聊聊为什么个人网站仍然重要，以及如何用简单、安全、低维护成本的方式把它搭建起来。",
     "date": "2026-05-01",
     "category": "随笔",
-    "tags": ["静态网站", "长期主义"],
+    "tags": [
+      "静态网站",
+      "长期主义"
+    ],
     "interactive": false,
     "readingTime": "4 分钟",
     "url": "posts/003.html"
@@ -49,7 +64,10 @@
     "description": "我们每天接触大量信息，但真正重要的是如何筛选、消化，并最终形成自己的表达。",
     "date": "2026-04-15",
     "category": "随笔",
-    "tags": ["写作", "知识管理"],
+    "tags": [
+      "写作",
+      "知识管理"
+    ],
     "interactive": false,
     "readingTime": "3 分钟",
     "url": "posts/002.html"
@@ -60,7 +78,10 @@
     "description": "第一期文章，聊聊我为什么想做博客，以及我希望通过文字记录什么。",
     "date": "2026-04-01",
     "category": "随笔",
-    "tags": ["起点", "个人表达"],
+    "tags": [
+      "起点",
+      "个人表达"
+    ],
     "interactive": false,
     "readingTime": "3 分钟",
     "url": "posts/001.html"

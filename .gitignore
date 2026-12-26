@@ -1,0 +1,8 @@
+# Obsidian local UI state & private drafts (never commit to public repo)
+obsidian-posts/.obsidian/workspace*.json
+obsidian-posts/.obsidian/cache
+obsidian-posts/.trash/
+obsidian-posts/草稿/
+
+.DS_Store
+Thumbs.db

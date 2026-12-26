@@ -289,18 +289,32 @@
       </div>
     </section>
 
-    <!-- Guestbook -->
-    <section id="guestbook" class="section">
+    <!-- Email Contact CTA -->
+    <section id="contact-cta" class="section">
       <div class="container">
-        <div class="guestbook-card">
-          <div class="guestbook-header">
-            <div>
-              <p class="section-kicker">Guestbook</p>
-              <h2 class="section-title">留言板</h2>
-              <p class="guestbook-desc">欢迎留下你的想法、建议或打个招呼。留言板基于 Twikoo，无需注册账号，支持中国大陆免代理直连。</p>
-            </div>
+        <div class="contact-cta-card">
+          <div class="contact-cta-body">
+            <p class="section-kicker">Get in Touch</p>
+            <h2 class="section-title">有问题或想法？欢迎写信给我</h2>
+            <p class="contact-cta-desc">
+              本站不设公开留言板，保持页面简洁与零第三方追踪。如果你对开源项目、物理课件有任何疑问，或希望交流合作，欢迎直接发送邮件联系我。
+            </p>
+            <a class="contact-cta-mail mono" href="mailto:ltao0829@gmail.com">ltao0829@gmail.com</a>
           </div>
-          <div id="comments-container" data-page-id="homepage-guestbook" data-page-title="Mazi 的留言板"></div>
+          <div class="contact-cta-actions">
+            <a class="btn btn-primary" href="mailto:ltao0829@gmail.com">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              发送邮件
+            </a>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy="ltao0829@gmail.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>复制邮箱</span>
+            </button>
+            <a class="section-link" href="contact.html">
+              更多联系方式与 RSS
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
         </div>
       </div>
     </section>
@@ -323,6 +337,5 @@
   </footer>
 
   <script src="js/main.js"></script>
-  <script src="js/comments.js" defer></script>
 </body>
 </html>

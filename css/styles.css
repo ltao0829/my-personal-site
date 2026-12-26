@@ -1066,36 +1066,58 @@ code, pre, .mono {
 }
 
 /* ==========================================================================
-   Guestbook Section
+   Email Contact CTA Section (Index)
    ========================================================================== */
 
-.guestbook-card {
+.contact-cta-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) auto;
+  gap: 28px;
+  align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  padding: 32px;
+  padding: 36px;
   box-shadow: var(--shadow-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.guestbook-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 12px;
-  padding-bottom: 14px;
-  border-bottom: 1px solid var(--border);
+.contact-cta-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-md);
 }
 
-#comments-container:not(:empty) {
-  padding-top: 8px;
-}
-
-.guestbook-desc {
+.contact-cta-desc {
   color: var(--text-secondary);
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin: 10px 0 14px;
+  max-width: 560px;
+}
+
+.contact-cta-mail {
+  display: inline-block;
   font-size: 0.92rem;
-  margin: 4px 0 0;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.contact-cta-mail:hover {
+  color: var(--accent-hover);
+}
+
+.contact-cta-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 196px;
+}
+
+.contact-cta-actions .section-link {
+  justify-content: center;
+  margin-top: 4px;
+  font-size: 0.84rem;
 }
 
 /* ==========================================================================
@@ -1570,152 +1592,57 @@ code, pre, .mono {
   color: var(--accent);
 }
 
-/* ==========================================================================
-   Twikoo Guestbook Overrides & Setup Card
-   ========================================================================== */
+/* Obsidian Callouts & Figures inside Articles */
+.content .article-figure {
+  margin: 26px 0;
+  text-align: center;
+}
 
-.guestbook-setup {
-  padding: 20px 22px;
+.content .article-figure img {
+  margin: 0 auto;
   border-radius: var(--radius-md);
-  background: var(--surface-subtle);
   border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
-.guestbook-setup-status {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 500;
-  color: var(--badge-physics-text);
-  background: var(--badge-physics-bg);
-  padding: 4px 10px;
-  border-radius: 999px;
-  margin-bottom: 12px;
+.content .article-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.82rem;
+  color: var(--text-tertiary);
 }
 
-.guestbook-setup-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--accent);
+.content .callout {
+  margin: 24px 0;
+  padding: 16px 18px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  background: var(--surface-subtle);
 }
 
-.guestbook-setup-title {
+.content .callout-title {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 0.9rem;
   font-weight: 600;
   color: var(--text);
-  margin: 0 0 8px;
+  margin: 0 0 6px;
 }
 
-.guestbook-setup-desc {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin: 0 0 12px;
-  line-height: 1.65;
+.content .callout p:last-child {
+  margin-bottom: 0;
 }
 
-.guestbook-setup-steps {
-  margin: 0 0 16px;
-  padding-left: 1.3em;
-  font-size: 0.88rem;
-  color: var(--text-secondary);
-  line-height: 1.7;
+.content .callout-tip {
+  border-left-color: #10B981;
 }
 
-.guestbook-setup-steps code {
-  font-family: var(--font-mono);
-  font-size: 0.82em;
-  padding: 1px 6px;
-  border-radius: 5px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  color: var(--text);
+.content .callout-warning,
+.content .callout-caution {
+  border-left-color: #D97706;
 }
 
-.guestbook-setup-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.twikoo {
-  color: var(--text);
-  font-family: var(--font-sans);
-  font-size: 0.94rem;
-  line-height: 1.65;
-}
-
-.twikoo .tk-comments-title,
-.twikoo .tk-nick,
-.twikoo .tk-content {
-  color: var(--text);
-}
-
-.twikoo .tk-time,
-.twikoo .tk-extras,
-.twikoo .tk-footer,
-.twikoo .tk-action-count {
-  color: var(--text-tertiary);
-}
-
-.twikoo .tk-input .el-textarea__inner,
-.twikoo .tk-meta-input .el-input__inner,
-.twikoo .tk-meta-input .el-input-group__prepend,
-.twikoo textarea,
-.twikoo input[type="text"],
-.twikoo input[type="email"],
-.twikoo input[type="url"] {
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--border);
-  color: var(--text);
-  border-radius: var(--radius-sm);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.twikoo .tk-input .el-textarea__inner:focus,
-.twikoo .tk-meta-input .el-input__inner:focus,
-.twikoo textarea:focus,
-.twikoo input:focus {
-  border-color: var(--accent);
-  box-shadow: 0 0 0 3px var(--accent-soft);
-  outline: none;
-}
-
-.twikoo .tk-submit .tk-send,
-.twikoo .el-button--primary {
-  background-color: var(--text);
-  border-color: var(--text);
-  color: var(--bg);
-  border-radius: 999px;
-  font-weight: 500;
-}
-
-.twikoo .tk-submit .tk-send:hover,
-.twikoo .el-button--primary:hover {
-  background-color: var(--accent);
-  border-color: var(--accent);
-  color: #FFFFFF;
-}
-
-.twikoo .tk-comment {
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-
-.twikoo .tk-content a {
-  color: var(--accent);
-}
-
-.twikoo .tk-action-icon {
-  color: var(--text-tertiary);
-}
-
-.twikoo .tk-action-icon:hover {
-  color: var(--accent);
+.content .callout-important {
+  border-left-color: #7C3AED;
 }
 
 /* ==========================================================================
@@ -1761,8 +1688,14 @@ code, pre, .mono {
     padding-top: 4px;
   }
 
-  .guestbook-card {
+  .contact-cta-card {
+    grid-template-columns: 1fr;
     padding: 24px 20px;
+    gap: 20px;
+  }
+
+  .contact-cta-actions {
+    min-width: 0;
   }
 
   .section-header {
